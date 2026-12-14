@@ -1,11 +1,620 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GSAP</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSAP Methods</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #222;
+    }
+
+    section {
+      padding: 20px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    h2 {
+      margin-bottom: 5px;
+    }
+
+    .example {
+      background: #f4f4f4;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .box {
+      width: 45px;
+      height: 45px;
+      background: #22a06b;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+
+    button {
+      padding: 7px 13px;
+      margin: 3px;
+      cursor: pointer;
+    }
+  </style>
 </head>
+
 <body>
-    
+
+  <h1>GSAP Methods</h1>
+
+  <section>
+    <h2>1. gsap.to()</h2>
+    <p>Animates an element from its current state to the specified values.</p>
+
+    <div class="example">
+      <div class="box" id="box1"></div>
+    </div>
+
+    <button onclick="runTo()">Run</button>
+    <button onclick="resetBox('#box1')">Reset</button>
+
+    <pre><code>gsap.to("#box1", {
+  x: 300,
+  duration: 1
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>2. gsap.from()</h2>
+    <p>Animates an element from specified values to its original state.</p>
+
+    <div class="example">
+      <div class="box" id="box2"></div>
+    </div>
+
+    <button onclick="runFrom()">Run</button>
+    <button onclick="resetBox('#box2')">Reset</button>
+
+    <pre><code>gsap.from("#box2", {
+  x: 300,
+  opacity: 0,
+  duration: 1
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>3. gsap.fromTo()</h2>
+    <p>Defines both the starting and ending values of an animation.</p>
+
+    <div class="example">
+      <div class="box" id="box3"></div>
+    </div>
+
+    <button onclick="runFromTo()">Run</button>
+    <button onclick="resetBox('#box3')">Reset</button>
+
+    <pre><code>gsap.fromTo("#box3",
+  { x: 0, opacity: 0 },
+  { x: 300, opacity: 1, duration: 1 }
+);</code></pre>
+  </section>
+
+  <section>
+    <h2>4. gsap.set()</h2>
+    <p>Sets properties immediately without animation.</p>
+
+    <div class="example">
+      <div class="box" id="box4"></div>
+    </div>
+
+    <button onclick="runSet()">Run</button>
+    <button onclick="resetBox('#box4')">Reset</button>
+
+    <pre><code>gsap.set("#box4", {
+  x: 150,
+  rotation: 45,
+  opacity: 0.7
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>5. gsap.timeline()</h2>
+    <p>Combines multiple animations into a sequence that you can control together.</p>
+
+    <div class="example">
+      <div class="box" id="green"></div>
+      <div class="box" id="blue" style="background: blue; margin-top: 8px;"></div>
+      <div class="box" id="orange" style="background: orange; margin-top: 8px;"></div>
+    </div>
+
+    <button onclick="tl.restart()">Play</button>
+    <button onclick="tl.pause()">Pause</button>
+    <button onclick="tl.resume()">Resume</button>
+    <button onclick="tl.reverse()">Reverse</button>
+    <button onclick="resetTimeline()">Reset</button>
+
+    <pre><code>const tl = gsap.timeline();
+
+tl.to("#green", { x: 300, duration: 1 })
+  .to("#blue", { x: 300, duration: 2 })
+  .to("#orange", { x: 300, duration: 1 });</code></pre>
+  </section>
+
+
+  <section>
+    <h2>6. Control methods</h2>
+    <div class="container">
+      <div class="example">
+        <div class="box control-box"></div>
+      </div>
+      <div class="nav light">
+        <button id="play">Play</button>
+        <button id="pause">Pause</button>
+        <button id="resume">Resume</button>
+        <button id="reverse">Reverse</button>
+        <button id="restart">Restart</button>
+      </div>
+    </div>
+    <pre><code>
+  let nav = document.querySelector('.nav')
+  let controlBox = gsap.to(".control-box", {
+    duration: 4,
+    x: () => nav.offsetWidth,
+    xPercent: -100,
+    rotation: 360,
+    ease: "none",
+    paused: true
+  });
+
+  document.querySelector("#play").onclick = () => controlBox.play();
+  document.querySelector("#pause").onclick = () => controlBox.pause();
+  document.querySelector("#resume").onclick = () => controlBox.resume();
+  document.querySelector("#reverse").onclick = () => controlBox.reverse();
+  document.querySelector("#restart").onclick = () => controlBox.restart();
+
+</code></pre>
+
+  </section>
+
+  <section>
+    <h2>7. gsap.effects</h2>
+    <div class="container">
+      <div class="example">
+
+
+        <div class="box green"></div>
+        <div class="box box_effect"></div>
+        <div class="box box_effect"></div>
+        <div class="box box_effect"></div>
+        <div class="box box_effect"></div>
+        <div class="box box_effect"></div>
+        <div class="box box_effect"></div>
+        <div class="box box_effect"></div>
+      </div>
+    </div>
+
+    <code>
+      <pre>    gsap.registerEffect({
+      name: "fade",
+      defaults: { duration: 2 }, 
+      effect: (targets, config) => {
+        return gsap.to(targets, { duration: config.duration, opacity: 0 });
+      }
+    });
+
+    document.querySelectorAll(".box_effect").forEach(function (box) {
+      box.addEventListener("mouseenter", function () {
+        gsap.effects.fade(this);
+      });
+    });</pre>
+    </code>
+
+  </section>
+
+  <section>
+    <h2>8. Staggers</h2>
+    <p>Stagger animates multiple elements one by one instead of all at once. It creates smooth animations with a small
+      delay between each element.</p>
+    <div class="example">
+      <div class="box stagger_box"></div>
+      <div class="box stagger_box"></div>
+      <div class="box stagger_box"></div>
+      <div class="box stagger_box"></div>
+      <div class="box stagger_box"></div>
+    </div>
+    <code>
+      <pre> 
+   gsap.to(".stagger_box", {
+      duration: 1,
+      rotation: 360,
+      opacity: 1,
+      delay: 0.5,
+      stagger: 0.1,
+      ease: "sine.out"
+    });
+
+    document.querySelectorAll(".stagger_box").forEach((box, index) => {
+      box.addEventListener("click", () => {
+        gsap.to(".stagger_box", {
+          duration: 0.5,
+          opacity: 0,
+          y: -100,
+          stagger: {
+            from: index,
+            amount: 1
+          },
+          ease: "back.in",
+          overwrite: "auto"
+        });
+      });
+    });
+        </pre>
+    </code>
+
+    <div class="example">
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+      <div class="box grid_box"></div>
+
+    </div>
+  </section>
+
+
+  <section>
+    <h2>9. Timeline</h2>
+    <p>Playing multiple animations one after another in a sequence.</p>
+    <div class="example">
+      <div class="box timeline_box_1"></div>
+      <div class="box timeline_box_2"></div>
+      <div class="box timeline_box_3"></div>
+    </div>
+
+    <code>
+      <pre>
+   let timeline = gsap.timeline()
+
+    timeline.to(".timeline_box_1", {
+      rotation: 360,
+      duration: 1,
+    });
+    timeline.to(".timeline_box_2", {
+      rotation: 360,
+      duration: 1,
+      delay: 1,
+    });
+    timeline.to(".timeline_box_3", {
+      rotation: 360,
+      duration: 1,
+      delay: 2,
+    });
+      </pre>
+    </code>
+
+    <p><strong>Stagger:</strong> Animates multiple elements one by one using a delay between each animation.<br>
+<strong>Timeline:</strong> Controls multiple animations using gsap.timeline() and decides when each animation starts.</p>
+  </section>
+
+<section>
+  <h2>10. ScrollTrigger </h2>
+  <div class="example">
+    <div class="box scroll_box"></div>
+  </div>
+  <code>
+    <pre>
+      .
+      .
+      .
+      .
+      .
+        .
+      .
+      .
+      .
+      .
+        .
+      .
+      .
+      .
+      .
+        .
+      .
+      .
+      .
+      .
+        .
+      .
+      .
+      .
+      .
+        .
+      .
+      .
+      .
+      .
+        .
+      .
+      .
+      .
+      .
+      
+      
+      </pre>
+  </code>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+  <script>
+    function resetBox(selector) {
+      gsap.killTweensOf(selector);
+
+      gsap.set(selector, {
+        x: 0,
+        y: 0,
+        opacity: 1,
+        rotation: 0,
+        scale: 1
+      });
+    }
+
+    function runTo() {
+      resetBox("#box1");
+
+      gsap.to("#box1", {
+        x: 300,
+        duration: 1
+      });
+    }
+
+    function runFrom() {
+      resetBox("#box2");
+
+      gsap.from("#box2", {
+        x: 300,
+        opacity: 0,
+        duration: 1
+      });
+    }
+
+    function runFromTo() {
+      resetBox("#box3");
+
+      gsap.fromTo(
+        "#box3",
+        { x: 0, opacity: 0 },
+        { x: 300, opacity: 1, duration: 1 }
+      );
+    }
+
+    function runSet() {
+      resetBox("#box4");
+
+      gsap.set("#box4", {
+        x: 150,
+        rotation: 45,
+        opacity: 0.7
+      });
+    }
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to("#green", { x: 300, duration: 1 })
+      .to("#blue", { x: 300, duration: 2 })
+      .to("#orange", { x: 300, duration: 1 });
+
+    function resetTimeline() {
+      tl.pause(0);
+
+      gsap.set("#green, #blue, #orange", {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        opacity: 1
+      });
+    }
+
+    // Controls
+    let nav = document.querySelector('.nav')
+    let controlBox = gsap.to(".control-box", {
+      duration: 4,
+      x: () => nav.offsetWidth,
+      xPercent: -100,
+      rotation: 360,
+      ease: "none",
+      paused: true
+    });
+
+    document.querySelector("#play").onclick = () => controlBox.play();
+    document.querySelector("#pause").onclick = () => controlBox.pause();
+    document.querySelector("#resume").onclick = () => controlBox.resume();
+    document.querySelector("#reverse").onclick = () => controlBox.reverse();
+    document.querySelector("#restart").onclick = () => controlBox.restart();
+
+
+
+    // GSAP Effects
+    gsap.registerEffect({
+      name: "fade",
+      defaults: { duration: 2 },
+      effect: (targets, config) => {
+        return gsap.to(targets, { duration: config.duration, opacity: 0 });
+      }
+    });
+
+    document.querySelectorAll(".box_effect").forEach(function (box) {
+      box.addEventListener("mouseenter", function () {
+        gsap.effects.fade(this);
+      });
+    });
+
+
+    // Staggers
+    gsap.to(".stagger_box", {
+      duration: 1,
+      rotation: 360,
+      opacity: 1,
+      delay: 0.5,
+      stagger: 0.1,
+      ease: "sine.out"
+    });
+
+    document.querySelectorAll(".stagger_box").forEach((box, index) => {
+      box.addEventListener("click", () => {
+        gsap.to(".stagger_box", {
+          duration: 0.5,
+          opacity: 0,
+          y: -100,
+          stagger: {
+            from: index,
+            amount: 1
+          },
+          ease: "back.in",
+          overwrite: "auto"
+        });
+      });
+    });
+
+
+    gsap.to(".grid_box", {
+      duration: 1,
+      scale: 0.1,
+      yoyo: true,
+      repeat: 1,
+      ease: "power1.inOut",
+      stagger: {
+        grid: [5, 13],
+        from: 43,
+        amount: 1
+      }
+    });
+
+    // timeline
+
+    let timeline = gsap.timeline()
+
+    timeline.to(".timeline_box_1", {
+      rotation: 360,
+      duration: 1,
+    });
+    timeline.to(".timeline_box_2", {
+      rotation: 360,
+      duration: 1,
+      delay: 1,
+    });
+    timeline.to(".timeline_box_3", {
+      rotation: 360,
+      duration: 1,
+      delay: 2,
+    });
+
+
+    // ScrollTrigger 
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.to('.scroll_box', {
+  x: 600,
+
+  scrollTrigger: {
+    trigger: '.scroll_box',
+    start: 'top 80%',
+    end: 'top 20%',
+    scrub: true,
+    markers: true
+  }
+});
+  </script>
+
 </body>
+
 </html>
